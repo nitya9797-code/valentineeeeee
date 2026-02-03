@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Enlu ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@500&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:url('https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1600&q=80') no-repeat center/cover;
+  height:100vh;
+  overflow:hidden;
+}
+.overlay{background:rgba(0,0,0,.65);height:100vh;width:100%}
+.slide{display:none;padding:20px;height:100vh;color:#fff;text-align:center;box-sizing:border-box}
+.active{display:block}
+.cursive{font-family:'Dancing Script',cursive;font-size:20px}
+button{padding:12px 22px;margin:10px;border:none;border-radius:25px;font-size:16px;background:#ff4d6d;color:#fff}
+input{padding:10px;border-radius:8px;border:none;margin:6px;width:90%}
+#typing{font-family:'Dancing Script',cursive;font-size:18px;line-height:1.6}
+.final{font-family:'Great Vibes',cursive;font-size:40px}
+.slideshow img{width:90%;max-width:350px;border-radius:20px;margin-top:20px;box-shadow:0 0 20px pink}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="overlay">
+
+<div class="slide active" id="slide1">
+<h1 class="cursive">Hi Enlu, my love 💕</h1>
+<p class="cursive">You've probably guessed what this is… but I won’t make this that easy on you 😌  
+<br>Are you ready to play my game?</p>
+<button onclick="wrong()">No</button>
+<button onclick="nextSlide(2)">Yes</button>
+</div>
+
+<div class="slide" id="slide2">
+<div id="typing"></div>
+<br>
+<button onclick="nextSlide(3)">Continue</button>
+</div>
+
+<div class="slide" id="slide3">
+<h2 class="cursive">Quiz Time 😈</h2>
+<p>1. What was the date when we met in Jaipur?</p><input>
+<p>2. What is my birthday?</p><input>
+<p>3. What was the mutton dish we shared in Jaipur?</p><input>
+<p>4. What is the first movie we watched together in a theatre?</p><input>
+<button onclick="nextSlide(4)">Submit</button>
+</div>
+
+<div class="slide" id="slide4">
+<h1 class="cursive">Good job, right answers Enluuu! 😘💖</h1>
+<button onclick="nextSlide(5)">Next</button>
+</div>
+
+<div class="slide" id="slide5">
+<h2 class="cursive">Enlenca Roseline Dsouza…</h2>
+<p class="cursive">
+Jaipur ki galiyon se shuru hui kahaani,<br>
+Ab dil tak aa chuki hai nishaani.<br>
+Zindagi bhar saath chalna hai tumhaare saath,<br>
+Meri har khushi tumhaari muskaan se hai mehkaani.
+</p>
+<h1 class="cursive">Will you be my Valentine? 💍</h1>
+<button onclick="wrong()">No</button>
+<button onclick="nextSlide(6)">Yes</button>
+</div>
+
+<div class="slide" id="slide6">
+<h1>🎆 YAAAAAAYYYYY 🎆</h1>
+<button onclick="nextSlide(7)">Final</button>
+</div>
+
+<!-- FINAL SLIDE WITH SLIDESHOW -->
+<div class="slide" id="slide7">
+<h1 class="final">I love you, Enlu ❤️</h1>
+<div class="slideshow">
+<img id="slideImg" src="./pics/pic1.jpg">
+</div>
+</div>
+
+</div>
+
+<script>
+let current=1;
+let musicStarted=false;
+let slideshowStarted=false;
+
+const images=[
+ "./pics/pic1.jpg",
+ "./pics/pic2.jpg",
+ "./pics/pic3.jpg",
+ "./pics/pic4.jpg"
+];
+
+let imgIndex=0;
+
+function nextSlide(n){
+ const music=document.getElementById("bgMusic");
+ if(!musicStarted){
+   music.play().catch(()=>{});
+   musicStarted=true;
+ }
+
+ document.getElementById("slide"+current).classList.remove("active");
+ document.getElementById("slide"+n).classList.add("active");
+ current=n;
+
+ if(n===7){
+   startSlideshow();
+ }
+}
+
+function startSlideshow(){
+ if(slideshowStarted) return;
+ slideshowStarted=true;
+ const img=document.getElementById("slideImg");
+ setInterval(()=>{
+   imgIndex=(imgIndex+1)%images.length;
+   img.src=images[imgIndex];
+ },2500);
+}
+
+function wrong(){alert("Wrong answer 😜");}
+
+const text=`Ever since I met you, Enlu, I was drawn towards you in ways I could not imagine possible for me.
+
+I’m not just talking about Jaipur — I’ve felt this way since Karad, since that camp.
+
+Maybe we weren’t ready for each other then, and we had to become better versions of ourselves for us to be together forever.
+
+We have both suffered along the way and had many ups and downs.
+
+When we finally met in Jaipur again, I felt like we were finally ready for each other and to embrace the rest of our lives.
+
+We may not be perfect people individually (although you come pretty close to perfect), but I truly feel that we are great for each other.
+
+Falling in love with you was the easiest thing in the world — but I won’t stop at that.
+
+I promise to keep making efforts for you and for us.
+
+I want us to be happy together and make each other’s families happy as well.
+
+You might have guessed what this is for… but before I ask you the question you’ve been wanting to hear for so long, there is a quiz you must pass! Let’s see if you pass or not!`;
+
+let i=0;
+function typeWriter(){
+ if(i<text.length){
+  document.getElementById("typing").innerHTML+=text.charAt(i);
+  i++;setTimeout(typeWriter,35);
+ }
+}
+typeWriter();
+</script>
+
+</body>
+</html>
